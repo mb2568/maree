@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2026-12-05.1">
+<link rel="stylesheet" href="app.css?v=2026-12-05.2">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="sun"></div></div>
@@ -84,6 +84,11 @@
   </header>
 
   <div class="grid">
+    <section class="card glass testdrive hidden" id="testdriveCard">
+      <div class="card-h"><h2>Car test-drive week (Dec 7–12)</h2><span class="small muted">All times Mountain</span></div>
+      <div id="testdriveBody"></div>
+    </section>
+
     <section class="card glass plans" id="plansCard">
       <div class="card-h"><h2>Plans</h2>
         <div class="seg" role="tablist">
@@ -188,6 +193,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=2026-12-05.1"></script>
+<script src="app.js?v=2026-12-05.2"></script>
 </body>
 </html>

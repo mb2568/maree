@@ -135,6 +135,7 @@ async function boot(user) {
   $("#menuWho").textContent = user.email || "";
   $("#auth").classList.add("hidden"); $("#app").classList.remove("hidden");
   renderHeader();
+  loadTestdriveWeek();
   setupPlans();
   setMktView(mktView);
   weather(false); // never gated on the data loads (one failed load used to stop weather from ever starting)
@@ -147,7 +148,7 @@ async function boot(user) {
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "digest" }, () => loadDigest())
     .subscribe();
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") { renderHeader(); weather(false); loadPlans(); loadCredits(); loadMarkets(); loadDigest(); }
+    if (document.visibilityState === "visible") { renderHeader(); loadTestdriveWeek(); weather(false); loadPlans(); loadCredits(); loadMarkets(); loadDigest(); }
   });
   setInterval(() => { if (document.visibilityState === "visible") { loadMarkets(); if (mktView === "holdings") loadHoldingQuotes(); } }, 5 * 60 * 1000);
 }
@@ -159,6 +160,55 @@ function renderHeader() {
   const part = h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
   const name = (me?.user_metadata?.display_name) || "";
   $("#greeting").textContent = part + (name ? ", " + name : "");
+}
+
+/* ---------------- temporary car test-drive week (through Sat Dec 12, 2026 Mountain) ---------------- */
+const TD_TZ = "America/Denver";
+const TD_UNTIL = "2026-12-12";
+const TD_CHIP = { "Confirmed": "confirmed", "Requested": "requested", "Penciled in": "penciled", "Walk-in": "walkin", "Tentative": "tentative", "Not scheduled": "unscheduled" };
+const tdDate = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: TD_TZ }).format(d);
+function testdriveWeekActive(now = new Date()) { return tdDate(now) <= TD_UNTIL; }
+function tdLinks(s) {
+  return esc(s)
+    .replace(/\(720\) 279-1908/g, '<a href="tel:+17202791908">(720) 279-1908</a>')
+    .replace(/tesla\.com\/drive/g, '<a href="https://www.tesla.com/drive" target="_blank" rel="noopener">tesla.com/drive</a>');
+}
+function renderTdItem(it) {
+  const cls = TD_CHIP[it.status] || "unscheduled";
+  const loc = it.location ? `<div class="td-loc">${esc(it.location)}</div>` : "";
+  const det = it.detail ? `<div class="td-detail">${tdLinks(it.detail)}</div>` : "";
+  return `<div class="td-item"><div class="td-time">${esc(it.time || "")}</div><div class="td-main"><b>${esc(it.car)}</b>${loc}${det}</div><span class="td-chip ${cls}">${esc(it.status)}</span></div>`;
+}
+function renderTdDay(day, today) {
+  return `<div class="td-day${day.date === today ? " on" : ""}"><h3>${esc(day.label)}</h3>${(day.items || []).map(renderTdItem).join("")}</div>`;
+}
+async function loadTestdriveWeek() {
+  const card = $("#testdriveCard"); if (!card) return;
+  if (!testdriveWeekActive()) { card.classList.add("hidden"); return; }
+  try {
+    const data = await fetch("testdrive-week.json?v=" + APP_VERSION, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const today = tdDate();
+    const days = data.days || [];
+    const narrow = window.matchMedia("(max-width: 859px)").matches;
+    let html = "";
+    if (!narrow) {
+      html = days.map((d) => renderTdDay(d, today)).join("");
+    } else {
+      const upcoming = days.filter((d) => d.date >= today);
+      const past = days.filter((d) => d.date < today);
+      const openN = today < (days[0]?.date || "2026-12-07") ? 1 : 2;
+      const open = upcoming.slice(0, openN);
+      const later = upcoming.slice(open.length);
+      if (past.length) html += `<details class="td-more"><summary>Earlier in the week</summary>${past.map((d) => renderTdDay(d, today)).join("")}</details>`;
+      html += open.map((d) => renderTdDay(d, today)).join("");
+      if (later.length) html += `<details class="td-more"><summary>Later in the week</summary>${later.map((d) => renderTdDay(d, today)).join("")}</details>`;
+    }
+    if (data.unscheduled?.length) {
+      html += `<details class="td-more"><summary>Not scheduled yet</summary>${data.unscheduled.map(renderTdItem).join("")}</details>`;
+    }
+    $("#testdriveBody").innerHTML = html;
+    card.classList.remove("hidden");
+  } catch (e) { card.classList.add("hidden"); }
 }
 
 /* ---------------- weather (live, device location) ---------------- */
@@ -625,7 +675,7 @@ function renderSuggestions(a) {
 /* ---------------- stay on the latest deploy ----------------
    index.html loads app.js?v=<APP_VERSION>; version.json is fetched uncached on open/foreground and if the
    deployed version differs we reload once (also when a new service worker takes control). */
-const APP_VERSION = "2026-12-05.1";
+const APP_VERSION = "2026-12-05.2";
 async function checkVersion() {
   try {
     const { v } = await fetch("version.json?_=" + Date.now(), { cache: "no-store" }).then((r) => r.json());

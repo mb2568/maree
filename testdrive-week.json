@@ -1,0 +1,135 @@
+{
+  "title": "Car test-drive week (Dec 7–12)",
+  "tz": "America/Denver",
+  "tz_label": "All times Mountain",
+  "until": "2026-12-12",
+  "days": [
+    {
+      "date": "2026-12-07",
+      "label": "Mon Dec 7",
+      "items": [
+        {
+          "time": "By 2:30 PM",
+          "car": "Hertz pickup",
+          "location": "2001 Welton St, Denver (branch closes ~3)",
+          "detail": "Conf L782EC7C0E4",
+          "status": "Confirmed"
+        },
+        {
+          "time": "5:00 PM",
+          "car": "CPO 2024 Polestar 2 Long Range Dual Motor, Midnight/Zinc",
+          "location": "Polestar Denver with Kincső Kis",
+          "detail": "VIN YSMFD3KA0RL226061, ~15,970 mi, $28,450.33 out the door",
+          "status": "Confirmed"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "label": "Tue Dec 8",
+      "items": [
+        {
+          "time": "~5:15 PM",
+          "car": "2023 Volvo C40 Twin Plus CPO",
+          "location": "Sill-TerHar Volvo, 125 Alter St, Broomfield",
+          "detail": "Stock P3418, $25,450 + $899 fee. Contact Fred White. Awaiting reply.",
+          "status": "Requested"
+        },
+        {
+          "time": "~6:00 PM",
+          "car": "2023 Tesla Model 3 RWD",
+          "location": "Audi Flatirons, 13321 W Midway Blvd, Broomfield",
+          "detail": "Stock PF709144, $26,150. Contacts Ben Lovan, Taylor Stephens.",
+          "status": "Requested"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Wed Dec 9",
+      "items": [
+        {
+          "time": "After 5:15 PM",
+          "car": "2024 Hyundai IONIQ 5 SEL AWD",
+          "location": "Emich Chevrolet, 2033 S Wadsworth Blvd, Lakewood",
+          "detail": "Stock P286627, $24,178 + $799. Contact Rhiannon Wickizer.",
+          "status": "Requested"
+        },
+        {
+          "time": "After 5:15 PM",
+          "car": "2024 IONIQ 5 SEL AWD",
+          "location": "Key Auto Denver, 4800 W Colfax Ave",
+          "detail": "Stock 286562, $24,999 incl. handling.",
+          "status": "Requested"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "label": "Thu Dec 10",
+      "items": [
+        {
+          "time": "1:00 PM",
+          "car": "2022 Volvo C40 Ultimate and 2023 C40 Twin Core CPO",
+          "location": "Rickenbaugh Volvo, 777 N Broadway, Denver, with Marie (Volvo sales)",
+          "detail": "Stock V261119, $24,000; stock P26571, $26,000; both on the lot. Can move to Fri by calling (720) 279-1908.",
+          "status": "Penciled in"
+        },
+        {
+          "time": "Afternoon",
+          "car": "2024 IONIQ 5, gray",
+          "location": "Urban Motors Blue, 5400 Federal Blvd, Denver",
+          "detail": "Stock 55819, $24,999, no dealer fees. Walk-in Thu or Fri afternoon.",
+          "status": "Walk-in"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "label": "Fri Dec 11",
+      "items": [
+        {
+          "time": "Afternoon",
+          "car": "Backup day for Rickenbaugh and Urban Motors",
+          "location": "",
+          "detail": "",
+          "status": "Tentative"
+        },
+        {
+          "time": "Afternoon",
+          "car": "McDonald Volvo",
+          "location": "6040 S Broadway, Littleton",
+          "detail": "The 2024 XC40 looks sold; Simon is emailing alternatives. Salesperson John Yui (spelling as heard).",
+          "status": "Tentative"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Sat Dec 12",
+      "items": [
+        {
+          "time": "By noon",
+          "car": "Hertz return",
+          "location": "Sat hours 8 AM–noon",
+          "detail": "Target car delivery day.",
+          "status": "Confirmed"
+        }
+      ]
+    }
+  ],
+  "unscheduled": [
+    {
+      "car": "2025 Elantra Hybrid",
+      "location": "McDonald Hyundai, Highlands Ranch",
+      "detail": "Stock HYSU166090, $23,885 + $799. Contact Micah Levy.",
+      "status": "Not scheduled"
+    },
+    {
+      "car": "2020 Model 3 Long Range",
+      "location": "Tesla Centennial, 8677 Double Helix Ct, Englewood",
+      "detail": "VIN ending LF599888, $23,600. Book at tesla.com/drive.",
+      "status": "Not scheduled"
+    }
+  ]
+}
