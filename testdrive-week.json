@@ -14,13 +14,6 @@
           "location": "2001 Welton St, Denver (branch closes ~3)",
           "detail": "Conf L782EC7C0E4",
           "status": "Confirmed"
-        },
-        {
-          "time": "5:00 PM",
-          "car": "CPO 2024 Polestar 2 Long Range Dual Motor, Midnight/Zinc",
-          "location": "Polestar Denver with Kincső Kis",
-          "detail": "VIN YSMFD3KA0RL226061, ~15,970 mi, $28,450.33 out the door",
-          "status": "Confirmed"
         }
       ]
     },
@@ -28,6 +21,13 @@
       "date": "2026-12-08",
       "label": "Tue Dec 8",
       "items": [
+        {
+          "time": "5:00 PM",
+          "car": "CPO 2024 Polestar 2 Long Range Dual Motor, Midnight/Zinc",
+          "location": "Polestar Denver with Kincső Kis",
+          "detail": "VIN YSMFD3KA0RL226061, ~15,970 mi, $28,450.33 out the door",
+          "status": "Confirmed"
+        },
         {
           "time": "~5:15 PM",
           "car": "2023 Volvo C40 Twin Plus CPO",
