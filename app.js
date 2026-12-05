@@ -606,11 +606,15 @@ function renderWelcome(a) {
 function renderSpending(a) {
   const cards = a?.spending?.cards; if (!cards?.length) return "";
   return `<div class="money-sec"><h3>Spending · statement period</h3>${cards.map((c) => {
-    const mx = Math.max(...c.categories.map((x) => x.amount), 1);
+    const cats = Array.isArray(c.categories) ? c.categories : [];
+    const mx = Math.max(...cats.map((x) => Number(x.amount) || 0), 1);
     const delta = c.prev_total != null ? ` <span class="muted small">prev ${money(c.prev_total)}</span>` : "";
+    const rows = cats.length
+      ? cats.map((x) => `<div class="cat" title="${esc(x.note || "")}"><span>${esc(x.category)}${x.note ? ` <small class="muted">${esc(x.note)}</small>` : ""}</span><span>${money(x.amount, 2)}</span></div>
+      <div class="bar thin"><i style="width:${(Number(x.amount) || 0) / mx * 100}%"></i></div>`).join("")
+      : (c.note ? `<div class="small muted" style="margin-top:.25rem">${esc(c.note)}</div>` : "");
     return `<div style="margin-top:.5rem"><div class="cardsum"><span class="small">${esc(c.card)} · ${esc(c.period)}</span><b>${money(c.total, 2)}${delta}</b></div>
-      ${c.categories.map((x) => `<div class="cat" title="${esc(x.note || "")}"><span>${esc(x.category)}${x.note ? ` <small class="muted">${esc(x.note)}</small>` : ""}</span><span>${money(x.amount, 2)}</span></div>
-      <div class="bar thin"><i style="width:${x.amount / mx * 100}%"></i></div>`).join("")}</div>`;
+      ${rows}</div>`;
   }).join("")}</div>`;
 }
 function renderSuggestions(a) {
@@ -621,7 +625,7 @@ function renderSuggestions(a) {
 /* ---------------- stay on the latest deploy ----------------
    index.html loads app.js?v=<APP_VERSION>; version.json is fetched uncached on open/foreground and if the
    deployed version differs we reload once (also when a new service worker takes control). */
-const APP_VERSION = "2026-11-24.2";
+const APP_VERSION = "2026-12-05.1";
 async function checkVersion() {
   try {
     const { v } = await fetch("version.json?_=" + Date.now(), { cache: "no-store" }).then((r) => r.json());
