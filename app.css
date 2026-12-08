@@ -302,3 +302,5 @@ label{display:block;font-size:.8rem;color:var(--muted);margin:.2rem 0 .35rem}
 .cf-meta{color:var(--muted);font-size:.74rem}
 .cf-link{align-self:flex-start;margin-top:auto}
 @media (max-width:600px){.cf-opts{grid-template-columns:1fr}}
+.cf-note{margin-top:.6rem;font-style:italic;opacity:.85}
+.cf-none{margin:.2rem 0}

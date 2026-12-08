@@ -399,9 +399,12 @@ function cfLeg(l, label) {
 }
 function renderCheapFlights(cf) {
   const el = $("#cheapFlights"); if (!el) return;
-  if (!cf || !cf.options?.length) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  // Static note (Marlon, Dec 7, 2026). Hard-coded in the UI, so daily refreshes / build_digest never overwrite it.
+  const CF_NOTE = "Idea: book a one-way Denver → DC yourself, then have Navan (work travel) book the leg to SKO.";
+  if (!cf) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  const hasOpts = !!cf.options?.length;
   const asOf = cf.as_of ? new Date(cf.as_of).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " MT" : "";
-  const opts = cf.options.slice(0, 2).map((o) => `<div class="cf-opt">
+  const opts = (cf.options || []).slice(0, 2).map((o) => `<div class="cf-opt">
       <div class="cf-opt-h"><span class="cf-air">${esc(o.airline || "")}</span><span class="cf-price">$${esc(Math.round(o.price))}<small> round trip</small></span></div>
       <div class="cf-legs">${cfLeg(o.outbound, "Out")}${cfLeg(o.return, "Back")}</div>
       ${o.url ? `<a class="cf-link small" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Google Flights →</a>` : ""}
@@ -409,7 +412,8 @@ function renderCheapFlights(cf) {
   el.innerHTML = `<div class="cf-h"><h3>${esc(cf.title || "Cheap flights: Denver → DC")}</h3>
       <span class="small muted">${asOf ? "as of " + esc(asOf) : ""}${asOf ? " · " : ""}${esc(cf.refresh_note || "Refreshes with the daily dashboard")}</span></div>
     <div class="small muted cf-crit">Round trip · Nonstop · Wed ±2 days → Sun ±2 days · IAD / DCA · United first</div>
-    <div class="cf-opts">${opts}</div>`;
+    ${hasOpts ? `<div class="cf-opts">${opts}</div>` : `<div class="small muted cf-none">${esc(cf.none_note || "No nonstop round trips found for these dates.")}</div>`}
+    <div class="small muted cf-note">${esc(CF_NOTE)}</div>`;
   el.classList.remove("hidden");
 }
 function renderNotifs(n) {
@@ -702,7 +706,7 @@ function renderSuggestions(a) {
 /* ---------------- stay on the latest deploy ----------------
    index.html loads app.js?v=<APP_VERSION>; version.json is fetched uncached on open/foreground and if the
    deployed version differs we reload once (also when a new service worker takes control). */
-const APP_VERSION = "2026-12-07.3";
+const APP_VERSION = "2026-12-07.4";
 async function checkVersion() {
   try {
     const { v } = await fetch("version.json?_=" + Date.now(), { cache: "no-store" }).then((r) => r.json());
