@@ -367,7 +367,7 @@ async function loadDigest() {
   renderDigest(digest);
 }
 function renderDigest(d) {
-  renderTravel(d?.travel); renderNotifs(d?.notifications); renderNews(d?.news); renderAdeline(d?.adeline);
+  renderTravel(d?.travel); renderCheapFlights(d?.cheap_flights); renderNotifs(d?.notifications); renderNews(d?.news); renderAdeline(d?.adeline);
   if (credits.length) renderCredits();
 }
 function renderTravel(trips) {
@@ -384,6 +384,33 @@ function renderTravel(trips) {
       <ul class="legs">${t.items.map((i) => `<li class="leg"><span class="when">${esc(fmtDay(i.date))}</span> ${ico[i.type] || "•"} ${esc(i.label)}
         <div class="meta">${esc(i.time || "")}${i.seat ? " · seat " + esc(i.seat) : ""}${i.conf ? " · conf " + esc(i.conf) : ""}</div>${i.lounge ? `<div class="lounge">${esc(i.lounge)}</div>` : ""}</li>`).join("")}</ul></div>`;
   }).join("");
+}
+/* ---------------- Travel → "Cheap flights: Denver → DC" (digest.cheap_flights, from state/cheap_flights.json) ------ */
+const cfDay = (d) => { const x = new Date(d + "T12:00:00"); return x.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); };
+function cfLeg(l, label) {
+  if (!l) return "";
+  const stops = l.stops ? `${l.stops} stop${l.stops === 1 ? "" : "s"}${l.via?.length ? " · " + l.via.join(", ") : ""}` : "Nonstop";
+  const plus = l.arr_date && l.arr_date !== l.date ? " +1" : "";
+  return `<div class="cf-leg">
+      <div class="cf-leg-h"><span class="cf-dir">${label}</span><span>${esc(cfDay(l.date))}</span></div>
+      <div class="cf-route"><b>${esc(l.from)}</b> ${esc(l.dep)} <span class="cf-arrow">→</span> <b>${esc(l.to)}</b> ${esc(l.arr)}${plus}</div>
+      <div class="cf-meta">${esc((l.flights || []).join(" + "))} · ${esc(stops)}</div>
+    </div>`;
+}
+function renderCheapFlights(cf) {
+  const el = $("#cheapFlights"); if (!el) return;
+  if (!cf || !cf.options?.length) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  const asOf = cf.as_of ? new Date(cf.as_of).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " MT" : "";
+  const opts = cf.options.slice(0, 2).map((o) => `<div class="cf-opt">
+      <div class="cf-opt-h"><span class="cf-air">${esc(o.airline || "")}</span><span class="cf-price">$${esc(Math.round(o.price))}<small> round trip</small></span></div>
+      <div class="cf-legs">${cfLeg(o.outbound, "Out")}${cfLeg(o.return, "Back")}</div>
+      ${o.url ? `<a class="cf-link small" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Google Flights →</a>` : ""}
+    </div>`).join("");
+  el.innerHTML = `<div class="cf-h"><h3>${esc(cf.title || "Cheap flights: Denver → DC")}</h3>
+      <span class="small muted">${asOf ? "as of " + esc(asOf) : ""}${asOf ? " · " : ""}${esc(cf.refresh_note || "Refreshes with the daily dashboard")}</span></div>
+    <div class="small muted cf-crit">Round trip · Wed ±2 days → Sun ±2 days · IAD / DCA / BWI · United first</div>
+    <div class="cf-opts">${opts}</div>`;
+  el.classList.remove("hidden");
 }
 function renderNotifs(n) {
   const el = $("#notifList");
@@ -675,7 +702,7 @@ function renderSuggestions(a) {
 /* ---------------- stay on the latest deploy ----------------
    index.html loads app.js?v=<APP_VERSION>; version.json is fetched uncached on open/foreground and if the
    deployed version differs we reload once (also when a new service worker takes control). */
-const APP_VERSION = "2026-12-05.3";
+const APP_VERSION = "2026-12-07.1";
 async function checkVersion() {
   try {
     const { v } = await fetch("version.json?_=" + Date.now(), { cache: "no-store" }).then((r) => r.json());

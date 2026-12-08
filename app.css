@@ -281,3 +281,24 @@ label{display:block;font-size:.8rem;color:var(--muted);margin:.2rem 0 .35rem}
   .td-item{grid-template-columns:1fr auto}
   .td-time{grid-column:1 / -1;padding-top:0}
 }
+
+/* Travel → Cheap flights: Denver → DC */
+.cf{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.cf-h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.cf-h h3{margin:0;font-size:.95rem;font-weight:600}
+.cf-crit{margin:.15rem 0 .55rem}
+.cf-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.cf-opt{background:var(--glass2);border:1px solid var(--line);border-radius:14px;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.cf-opt-h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.cf-air{font-weight:600;font-size:.86rem}
+.cf-price{font-weight:700;color:var(--accent2);font-size:1.05rem;white-space:nowrap}
+.cf-price small{font-weight:500;font-size:.68rem;color:var(--muted)}
+.cf-legs{display:grid;gap:.4rem}
+.cf-leg{font-size:.82rem;line-height:1.35}
+.cf-leg-h{display:flex;gap:.45rem;color:var(--muted);font-size:.74rem}
+.cf-dir{font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-size:.68rem}
+.cf-route b{font-weight:600}
+.cf-arrow{color:var(--muted)}
+.cf-meta{color:var(--muted);font-size:.74rem}
+.cf-link{align-self:flex-start;margin-top:auto}
+@media (max-width:600px){.cf-opts{grid-template-columns:1fr}}
