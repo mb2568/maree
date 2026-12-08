@@ -408,7 +408,7 @@ function renderCheapFlights(cf) {
     </div>`).join("");
   el.innerHTML = `<div class="cf-h"><h3>${esc(cf.title || "Cheap flights: Denver → DC")}</h3>
       <span class="small muted">${asOf ? "as of " + esc(asOf) : ""}${asOf ? " · " : ""}${esc(cf.refresh_note || "Refreshes with the daily dashboard")}</span></div>
-    <div class="small muted cf-crit">Round trip · Wed ±2 days → Sun ±2 days · IAD / DCA · United first</div>
+    <div class="small muted cf-crit">Round trip · Nonstop · Wed ±2 days → Sun ±2 days · IAD / DCA · United first</div>
     <div class="cf-opts">${opts}</div>`;
   el.classList.remove("hidden");
 }
@@ -702,7 +702,7 @@ function renderSuggestions(a) {
 /* ---------------- stay on the latest deploy ----------------
    index.html loads app.js?v=<APP_VERSION>; version.json is fetched uncached on open/foreground and if the
    deployed version differs we reload once (also when a new service worker takes control). */
-const APP_VERSION = "2026-12-07.2";
+const APP_VERSION = "2026-12-07.3";
 async function checkVersion() {
   try {
     const { v } = await fetch("version.json?_=" + Date.now(), { cache: "no-store" }).then((r) => r.json());
