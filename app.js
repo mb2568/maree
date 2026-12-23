@@ -137,6 +137,7 @@ async function boot(user) {
   renderHeader();
   setupPlans();
   setMktView(mktView);
+  loadLoveland();
   weather(false); // never gated on the data loads (one failed load used to stop weather from ever starting)
   await Promise.allSettled([loadDigest(), loadPlans(), loadCredits(), loadHoldings(), loadMarkets(), loadFx()]);
   setInterval(() => { if (document.visibilityState === "visible") weather(false); }, 15 * 60 * 1000);
@@ -147,7 +148,7 @@ async function boot(user) {
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "digest" }, () => loadDigest())
     .subscribe();
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") { renderHeader(); weather(false); loadPlans(); loadCredits(); loadMarkets(); loadDigest(); }
+    if (document.visibilityState === "visible") { renderHeader(); loadLoveland(); weather(false); loadPlans(); loadCredits(); loadMarkets(); loadDigest(); }
   });
   setInterval(() => { if (document.visibilityState === "visible") { loadMarkets(); if (mktView === "holdings") loadHoldingQuotes(); } }, 5 * 60 * 1000);
 }
@@ -160,6 +161,120 @@ function renderHeader() {
   const name = (me?.user_metadata?.display_name) || "";
   $("#greeting").textContent = part + (name ? ", " + name : "");
 }
+
+/* ---------------- Loveland strip (under the greeting) ----------------
+   Reads loveland.json, a public file refreshed once a day by the "Loveland daily refresh" GitHub Action
+   (Ski Loveland snow report + Open-Meteo at the base elevation). Missing values are hidden, never faked.
+   The weather cell is sized to the header weather box so their edges line up. */
+const LV_STALE_MS = 36 * 3600 * 1000;
+const LV_COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+const lvNum = (v) => typeof v === "number" && isFinite(v);
+const lvIn = (v) => (Math.round(v * 10) / 10) + '"';
+function lvWhen(iso, withDay) {
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const t = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Denver" }).replace(" ", "\u202f");
+  if (!withDay) return t;
+  return d.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Denver" }) + " " + t;
+}
+function lvAlign() {
+  const strip = $("#loveland"), wx = $("#weather");
+  if (!strip || strip.classList.contains("hidden")) return;
+  const w = Math.round(wx.getBoundingClientRect().width);
+  if (w > 0) strip.style.setProperty("--lv-wx-w", w + "px");
+  const sr = strip.getBoundingClientRect(), wr = wx.getBoundingClientRect();
+  strip.style.setProperty("--lv-wx-r", Math.max(0, Math.round(sr.right - wr.right)) + "px");
+  // Stack only when the header itself has wrapped (weather or actions dropped below the greeting).
+  const main = $(".today-main", strip.parentElement).getBoundingClientRect();
+  const wrapped = wr.top >= main.bottom - 1 || $(".hdr-actions").getBoundingClientRect().top >= wr.bottom - 1;
+  strip.classList.remove("lv-stacked"); // re-measure from the side-by-side layout (e.g. after widening)
+  strip.classList.toggle("lv-stacked", wrapped);
+  if (!wrapped) {
+    // Side by side, but too narrow for the terrain text next to the weather cell: stack instead of overlapping.
+    const terr = $("#lvTerrain");
+    const need = [...terr.children].filter((e) => e.id !== "lvBar" && getComputedStyle(e).display !== "none")
+      .reduce((a, e) => a + e.getBoundingClientRect().width, 48 + 0.55 * 16 * 4);
+    const avail = $("#lvWx").getBoundingClientRect().left - terr.getBoundingClientRect().left - 16;
+    if (need > avail) strip.classList.add("lv-stacked");
+  }
+}
+function renderLoveland(d) {
+  const strip = $("#loveland");
+  if (!d || typeof d !== "object") { strip.classList.add("hidden"); return; }
+  const t = d.terrain || {}, sn = d.snow || {}, w = d.weather || {};
+  const now = Date.now();
+  let any = false;
+
+  // left: trails open / total
+  const hasTrails = lvNum(t.trails_open) && lvNum(t.trails_total) && t.trails_total > 0 && t.trails_open >= 0 && t.trails_open <= t.trails_total;
+  $("#lvTerrain").classList.toggle("lv-empty", !hasTrails);
+  if (hasTrails) {
+    any = true;
+    const pct = Math.round((100 * t.trails_open) / t.trails_total);
+    $("#lvFill").style.width = ((100 * t.trails_open) / t.trails_total).toFixed(1) + "%";
+    const bar = $("#lvBar");
+    bar.setAttribute("aria-valuenow", String(pct));
+    bar.setAttribute("aria-valuetext", `${t.trails_open + " of " + t.trails_total + " trails open"}`);
+    bar.setAttribute("aria-label", "Loveland: " + pct + "% of trails open, " + t.trails_open + " of " + t.trails_total + " trails");
+    $("#lvPct").textContent = pct + "%";
+    $("#lvSub").textContent = t.trails_open + " of " + t.trails_total + " trails";
+    const sec = [];
+    if (lvNum(t.lifts_open) && lvNum(t.lifts_total)) sec.push(t.lifts_open + "/" + t.lifts_total + " lifts");
+    if (lvNum(t.acres_open) && lvNum(t.acres_total)) sec.push(t.acres_open.toLocaleString("en-US") + "/" + t.acres_total.toLocaleString("en-US") + " acres");
+    $("#lvSec").textContent = sec.join(" \u00b7 ");
+    const tip = [];
+    if (d.report_time) tip.push("Loveland " + (d.report_label || "report") + ", " + lvWhen(d.report_time, true) + " MT");
+    if (sec.length) tip.push(sec.join(", ") + " open");
+    $("#lvName").title = tip.join(" \u00b7 ");
+    bar.title = t.trails_open + " of " + t.trails_total + " trails open" + (sec.length ? " \u00b7 " + sec.join(" \u00b7 ") + " open" : "");
+  }
+  const repAge = d.report_time ? now - new Date(d.report_time).getTime() : Infinity;
+  $("#lvStaleT").classList.toggle("hidden", !(hasTrails && repAge > LV_STALE_MS));
+
+  // right: mountain weather + snowfall
+  const hasTemp = lvNum(w.temp_f);
+  $("#lvWxIco").textContent = hasTemp ? ((WMO[w.weather_code] || ["\uD83C\uDF21\uFE0F"])[0]) : "";
+  $("#lvTemp").textContent = hasTemp ? Math.round(w.temp_f) + "\u00b0F" : "";
+  $("#lvCond").textContent = hasTemp && WMO[w.weather_code] ? WMO[w.weather_code][1] : "";
+  if (hasTemp) {
+    any = true;
+    let tip = "Open-Meteo forecast for Loveland base (10,800 ft)";
+    if (w.time) tip += ", " + lvWhen(w.time, true) + " MT";
+    if (lvNum(w.wind_mph)) tip += " \u00b7 wind " + (lvNum(w.wind_dir_deg) ? LV_COMPASS[Math.round(w.wind_dir_deg / 22.5) % 16] + " " : "") + Math.round(w.wind_mph) + " mph";
+    $("#lvTemp").title = tip;
+  }
+  const snow = [];
+  if (lvNum(sn.new_24h_in) && sn.new_24h_in >= 0) snow.push(lvIn(sn.new_24h_in) + " new 24h");
+  if (lvNum(t.mid_mtn_in) && t.mid_mtn_in >= 0) snow.push(lvIn(t.mid_mtn_in) + " mid-mtn");
+  if (lvNum(sn.season_total_in) && sn.season_total_in >= 0) snow.push(lvIn(sn.season_total_in) + " season");
+  $("#lvSnow").innerHTML = snow.map((x, i) => '<span class="lv-s' + (i ? "" : " lv-s-first") + '">' + esc(x) + "</span>").join("");
+  if (snow.length) any = true;
+  const asof = [];
+  if (d.report_time && (hasTrails || snow.length)) asof.push("report " + lvWhen(d.report_time, repAge > 20 * 3600 * 1000));
+  $("#lvAsOf").textContent = asof.length ? "as of " + asof.join(" \u00b7 ") + " MT" : "";
+  const wxAge = w.time ? now - new Date(w.time).getTime() : Infinity;
+  $("#lvStaleW").classList.toggle("hidden", !(hasTemp && wxAge > LV_STALE_MS));
+  $("#lvWx").classList.toggle("lv-empty", !(hasTemp || snow.length || asof.length));
+
+  strip.classList.toggle("hidden", !any);
+  strip.dataset.loaded = "1";
+  lvAlign();
+}
+let lvBusy = false;
+async function loadLoveland() {
+  if (lvBusy) return;
+  lvBusy = true;
+  try {
+    const r = await fetch("loveland.json?_=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    renderLoveland(await r.json());
+  } catch (e) {
+    console.warn("[loveland]", e?.message);
+    if (!$("#loveland").dataset.loaded) $("#loveland").classList.add("hidden");
+  } finally { lvBusy = false; }
+}
+window.addEventListener("resize", lvAlign);
+if (window.ResizeObserver) new ResizeObserver(lvAlign).observe($("#weather"));
 
 /* ---------------- weather (live, device location) ---------------- */
 const WMO = { 0: ["☀️", "Clear"], 1: ["🌤️", "Mostly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"], 45: ["🌫️", "Fog"], 48: ["🌫️", "Fog"],
@@ -643,7 +758,7 @@ function renderSuggestions(a) {
 /* ---------------- stay on the latest deploy ----------------
    index.html loads app.js?v=<APP_VERSION>; version.json is fetched uncached on open/foreground and if the
    deployed version differs we reload once (also when a new service worker takes control). */
-const APP_VERSION = "2026-12-14.1";
+const APP_VERSION = "2026-12-23.1";
 async function checkVersion() {
   try {
     const { v } = await fetch("version.json?_=" + Date.now(), { cache: "no-store" }).then((r) => r.json());

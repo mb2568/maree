@@ -266,3 +266,43 @@ label{display:block;font-size:.8rem;color:var(--muted);margin:.2rem 0 .35rem}
 @media (max-width:600px){.cf-opts{grid-template-columns:1fr}}
 .cf-note{margin-top:.6rem;font-style:italic;opacity:.85}
 .cf-none{margin:.2rem 0}
+/* ---------- Loveland strip under the greeting (Dec 23, 2026) ---------- */
+.loveland{flex:1 0 100%;min-width:0;display:flex;align-items:center;gap:.6rem 1rem;
+  border-top:1px solid var(--line);padding-top:.5rem;margin-top:-.35rem;font-size:.82rem;line-height:1.3}
+.lv-terrain{display:flex;align-items:center;gap:.55rem;flex:1;min-width:0}
+.lv-terrain.lv-empty .lv-bar,.lv-terrain.lv-empty .lv-pct,.lv-terrain.lv-empty .lv-sub,.lv-terrain.lv-empty .lv-sec{display:none}
+.lv-name{font-weight:600;color:var(--accent2);white-space:nowrap}
+.lv-bar{position:relative;flex:0 1 150px;min-width:48px;height:5px;border-radius:99px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.lv-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5aa9d6,#a9dcf2);transition:width .4s ease}
+.lv-pct{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.lv-sub{color:#c3d9e8;white-space:nowrap}
+.lv-sec{color:var(--muted);white-space:nowrap;font-size:.76rem}
+.lv-wx{flex:none;box-sizing:border-box;width:var(--lv-wx-w,auto);margin-right:var(--lv-wx-r,0px);
+  display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto;align-items:center;column-gap:.4rem;row-gap:.05rem;
+  min-width:0;color:#c3d9e8;border-left:1px solid var(--line);padding:.05rem 0 .05rem .8rem}
+.lv-wx.lv-empty{display:none}
+.lv-wx-ico{grid-column:1;grid-row:1;font-size:.95rem;line-height:1}
+.lv-temp{grid-column:2;grid-row:1;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv-cond{grid-column:3;grid-row:1;white-space:nowrap}
+.lv-asof{grid-column:5;grid-row:1;justify-self:end;color:var(--muted);font-size:.72rem;white-space:nowrap}
+.lv-stale{font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;color:var(--warn);
+  border:1px solid rgba(242,210,139,.4);border-radius:99px;padding:0 .35rem;white-space:nowrap}
+#lvStaleW{grid-column:6;grid-row:1}
+.lv-snow{grid-column:1 / -1;grid-row:2;display:flex;flex-wrap:wrap;gap:0 .4rem;color:#c3d9e8;font-size:.78rem}
+.lv-snow:empty{display:none}
+.lv-s{white-space:nowrap}
+.lv-s + .lv-s::before{content:"·";margin-right:.4rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.lv-fill{transition:none}}
+@media (max-width:900px){.lv-sec{display:none}}
+/* stacked: used when the header itself wraps (phones, narrow tablets); set by lvAlign() */
+.loveland.lv-stacked{flex-wrap:wrap;gap:.35rem .6rem;margin-top:-.1rem}
+.loveland.lv-stacked .lv-terrain{flex:1 0 100%;gap:.5rem}
+.loveland.lv-stacked .lv-bar{flex:1 1 auto;min-width:40px}
+.loveland.lv-stacked .lv-wx{flex:1 0 100%;width:auto;margin-right:0;border-left:0;padding:.3rem var(--lv-wx-r,0px) 0 0;
+  border-top:1px dashed rgba(255,255,255,.08);grid-template-columns:minmax(0,1fr) auto auto auto auto auto auto;column-gap:.4rem}
+.loveland.lv-stacked .lv-wx-ico{grid-column:2}
+.loveland.lv-stacked .lv-temp{grid-column:3}
+.loveland.lv-stacked .lv-cond{grid-column:4}
+.loveland.lv-stacked .lv-asof{grid-column:6}
+.loveland.lv-stacked #lvStaleW{grid-column:7}
+.loveland.lv-stacked .lv-snow{justify-content:flex-end}

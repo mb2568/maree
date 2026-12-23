@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2026-12-14.1">
+<link rel="stylesheet" href="app.css?v=2026-12-23.1">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="sun"></div></div>
@@ -79,6 +79,25 @@
           <button role="menuitem" id="enrollBtn" class="hidden">Set up Face ID</button>
           <button role="menuitem" id="signOut">Sign out</button>
         </div>
+      </div>
+    </div>
+    <!-- Loveland strip (daily loveland.json written by .github/workflows/loveland.yml). Hidden until data loads. -->
+    <div class="loveland hidden" id="loveland" role="group" aria-label="Loveland ski area: terrain open and mountain weather">
+      <div class="lv-terrain" id="lvTerrain">
+        <a class="lv-name" id="lvName" href="https://skiloveland.com/snow-report/" target="_blank" rel="noopener">Loveland</a>
+        <span class="lv-bar" id="lvBar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span class="lv-fill" id="lvFill"></span></span>
+        <span class="lv-pct" id="lvPct"></span>
+        <span class="lv-sub" id="lvSub"></span>
+        <span class="lv-sec" id="lvSec"></span>
+        <span class="lv-stale hidden" id="lvStaleT">stale</span>
+      </div>
+      <div class="lv-wx" id="lvWx">
+        <span class="lv-wx-ico" id="lvWxIco" aria-hidden="true"></span>
+        <span class="lv-temp" id="lvTemp"></span>
+        <span class="lv-cond" id="lvCond"></span>
+        <span class="lv-asof" id="lvAsOf"></span>
+        <span class="lv-stale hidden" id="lvStaleW">stale</span>
+        <span class="lv-snow" id="lvSnow"></span>
       </div>
     </div>
   </header>
@@ -185,6 +204,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=2026-12-14.1"></script>
+<script src="app.js?v=2026-12-23.1"></script>
 </body>
 </html>
