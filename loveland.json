@@ -2,56 +2,56 @@
   "resort": "Loveland Ski Area",
   "report_url": "https://skiloveland.com/snow-report/",
   "report_label": "6:00 AM report",
-  "report_time": "2026-12-23T06:00:00-07:00",
+  "report_time": "2026-12-24T06:00:00-07:00",
   "report_source": "https://skiloveland.com/snow-report/",
   "snow": {
-    "new_24h_in": 1,
-    "new_48h_in": 3.5,
-    "new_72h_in": 3.5,
-    "season_total_in": 40.5
+    "new_24h_in": 1.5,
+    "new_48h_in": 5,
+    "new_72h_in": 5,
+    "season_total_in": 42
   },
   "terrain": {
-    "mid_mtn_in": 20,
-    "lifts_open": 5,
+    "mid_mtn_in": 21,
+    "lifts_open": 6,
     "lifts_total": 10,
-    "trails_open": 15,
+    "trails_open": 19,
     "trails_total": 94,
-    "acres_open": 204,
+    "acres_open": 250,
     "acres_total": 1800
   },
   "loveland_current": {
-    "conditions": "Snow & Wind",
-    "temp_f": -7
+    "conditions": "Windy",
+    "temp_f": 9
   },
-  "report_fetched_at": "2026-12-23T19:41:55Z",
+  "report_fetched_at": "2026-12-24T19:59:48Z",
   "weather": {
     "source": "Open-Meteo",
     "source_url": "https://api.open-meteo.com/v1/forecast?latitude=39.68&longitude=-105.9&elevation=3292&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=snowfall_sum,temperature_2m_max,temperature_2m_min&forecast_days=4&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver",
     "elevation_m": 3292.0,
-    "time": "2026-12-23T12:30:00-07:00",
-    "temp_f": -7,
-    "weather_code": 73,
-    "wind_mph": 22,
-    "wind_dir_deg": 294,
-    "today_high_f": -3,
-    "today_low_f": -15,
+    "time": "2026-12-24T12:45:00-07:00",
+    "temp_f": 10,
+    "weather_code": 0,
+    "wind_mph": 30,
+    "wind_dir_deg": 305,
+    "today_high_f": 12,
+    "today_low_f": -14,
     "next_days_snow": [
       {
-        "date": "2026-12-24",
-        "snow_in": 0.0
-      },
-      {
         "date": "2026-12-25",
-        "snow_in": 0.2
+        "snow_in": 0.5
       },
       {
         "date": "2026-12-26",
-        "snow_in": 0.3
+        "snow_in": 0.9
+      },
+      {
+        "date": "2026-12-27",
+        "snow_in": 1.4
       }
     ],
-    "next_3d_snow_in": 0.5
+    "next_3d_snow_in": 2.8
   },
-  "weather_fetched_at": "2026-12-23T19:41:55Z",
-  "last_attempt_at": "2026-12-23T19:41:55Z",
+  "weather_fetched_at": "2026-12-24T19:59:48Z",
+  "last_attempt_at": "2026-12-24T19:59:48Z",
   "last_attempt_notes": []
 }
