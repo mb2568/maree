@@ -464,8 +464,6 @@ function cfLeg(l, label) {
 }
 function renderCheapFlights(cf) {
   const el = $("#cheapFlights"); if (!el) return;
-  // Static note (Marlon, Dec 7, 2026). Hard-coded in the UI, so daily refreshes / build_digest never overwrite it.
-  const CF_NOTE = "Idea: book a one-way Denver → DC yourself, then have Navan (work travel) book the leg to SKO.";
   if (!cf) { el.classList.add("hidden"); el.innerHTML = ""; return; }
   const hasOpts = !!cf.options?.length;
   const asOf = cf.as_of ? new Date(cf.as_of).toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " MT" : "";
@@ -477,8 +475,7 @@ function renderCheapFlights(cf) {
   el.innerHTML = `<div class="cf-h"><h3>${esc(cf.title || "Cheap flights: Denver → DC")}</h3>
       <span class="small muted">${asOf ? "as of " + esc(asOf) : ""}${asOf ? " · " : ""}${esc(cf.refresh_note || "Refreshes with the daily dashboard")}</span></div>
     <div class="small muted cf-crit">Round trip · Nonstop · Wed ±2 days → Sun ±2 days · IAD / DCA · United first</div>
-    ${hasOpts ? `<div class="cf-opts">${opts}</div>` : `<div class="small muted cf-none">${esc(cf.none_note || "No nonstop round trips found for these dates.")}</div>`}
-    <div class="small muted cf-note">${esc(CF_NOTE)}</div>`;
+    ${hasOpts ? `<div class="cf-opts">${opts}</div>` : `<div class="small muted cf-none">${esc(cf.none_note || "No nonstop round trips found for these dates.")}</div>`}`;
   el.classList.remove("hidden");
 }
 const NEWS_TABS = [["tech", "Tech"], ["business", "Business"], ["france", "France"], ["brazil", "Brazil"], ["datadog", "Datadog"]];
@@ -758,7 +755,7 @@ function renderSuggestions(a) {
 /* ---------------- stay on the latest deploy ----------------
    index.html loads app.js?v=<APP_VERSION>; version.json is fetched uncached on open/foreground and if the
    deployed version differs we reload once (also when a new service worker takes control). */
-const APP_VERSION = "2026-12-23.1";
+const APP_VERSION = "2026-12-27.1";
 async function checkVersion() {
   try {
     const { v } = await fetch("version.json?_=" + Date.now(), { cache: "no-store" }).then((r) => r.json());
