@@ -2,7 +2,7 @@
   "resort": "Loveland Ski Area",
   "report_url": "https://skiloveland.com/snow-report/",
   "report_label": "6:00 AM report",
-  "report_time": "2026-12-30T06:00:00-07:00",
+  "report_time": "2026-12-31T06:00:00-07:00",
   "report_source": "https://skiloveland.com/snow-report/",
   "snow": {
     "new_24h_in": 0,
@@ -20,38 +20,38 @@
     "acres_total": 1800
   },
   "loveland_current": {
-    "conditions": "Partly Cloudy",
-    "temp_f": 24
+    "conditions": "Mostly Cloudy",
+    "temp_f": 30
   },
-  "report_fetched_at": "2026-12-30T23:37:39Z",
+  "report_fetched_at": "2026-12-31T20:56:19Z",
   "weather": {
     "source": "Open-Meteo",
     "source_url": "https://api.open-meteo.com/v1/forecast?latitude=39.68&longitude=-105.9&elevation=3292&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=snowfall_sum,temperature_2m_max,temperature_2m_min&forecast_days=4&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver",
     "elevation_m": 3292.0,
-    "time": "2026-12-30T16:30:00-07:00",
-    "temp_f": 26,
-    "weather_code": 2,
-    "wind_mph": 14,
-    "wind_dir_deg": 266,
-    "today_high_f": 30,
-    "today_low_f": 11,
+    "time": "2026-12-31T13:45:00-07:00",
+    "temp_f": 32,
+    "weather_code": 0,
+    "wind_mph": 18,
+    "wind_dir_deg": 254,
+    "today_high_f": 32,
+    "today_low_f": 18,
     "next_days_snow": [
-      {
-        "date": "2026-12-31",
-        "snow_in": 0.0
-      },
       {
         "date": "2027-01-01",
         "snow_in": 0.0
       },
       {
         "date": "2027-01-02",
-        "snow_in": 0.6
+        "snow_in": 1.5
+      },
+      {
+        "date": "2027-01-03",
+        "snow_in": 1.2
       }
     ],
-    "next_3d_snow_in": 0.6
+    "next_3d_snow_in": 2.7
   },
-  "weather_fetched_at": "2026-12-30T23:37:39Z",
-  "last_attempt_at": "2026-12-30T23:37:39Z",
+  "weather_fetched_at": "2026-12-31T20:56:19Z",
+  "last_attempt_at": "2026-12-31T20:56:19Z",
   "last_attempt_notes": []
 }
